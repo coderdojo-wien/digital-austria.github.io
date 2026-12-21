@@ -37,14 +37,14 @@ Lade dir alle drei Dateien herunter, Bild und Sound brauchst du für deine App:
 
 {{< rawhtml >}}
 <ul>
-  <li><a href="MIT_APP_Inventor%20(1).pdf" download="Santas-Magic-8-Ball-Anleitung.pdf">Anleitung</a> (PDF, 2,1 MB)</li>
+  <li><a href="MIT_APP_Inventor.pdf" download="Santas-Magic-8-Ball-Anleitung.pdf">Anleitung</a> (PDF, 2,1 MB)</li>
   <li><a href="Christmas%20Magic%208%20Ball%20Icon.png" download>Bild der Kugel</a> (PNG, 1,1 MB)</li>
   <li><a href="dragon-studio-soft-jingle-bells-03-439597.mp3" download>Glöckchen-Sound</a> (MP3, 131 KB)</li>
 </ul>
 
 <details>
   <summary>Anleitung direkt hier ansehen</summary>
-  <iframe src="MIT_APP_Inventor%20(1).pdf" title="Anleitung: Santas Magic 8 Ball" width="100%" height="600" loading="lazy"></iframe>
+  <iframe src="MIT_APP_Inventor.pdf" title="Anleitung: Santas Magic 8 Ball" width="100%" height="600" loading="lazy"></iframe>
   <p>Du siehst nichts oder nur die erste Seite? Dann lade dir die Anleitung oben herunter.</p>
 </details>
 {{< /rawhtml >}}
