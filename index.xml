@@ -11,8 +11,15 @@
     </image>
     <generator>Hugo -- 0.122.0</generator>
     <language>de-at</language>
-    <lastBuildDate>Wed, 15 Jul 2026 10:41:30 +0200</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 10:10:00 +0100</lastBuildDate>
     <atom:link href="https://digital-austria.at/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Santas Magic 8 Ball</title>
+      <link>https://digital-austria.at/page/xmas-8ball/</link>
+      <pubDate>Mon, 21 Dec 2026 09:55:00 +0100</pubDate>
+      <guid>https://digital-austria.at/page/xmas-8ball/</guid>
+      <description>CoderDojo X-masCodingWorkshop</description>
+    </item>
     <item>
       <title>Über uns</title>
       <link>https://digital-austria.at/page/about/</link>
