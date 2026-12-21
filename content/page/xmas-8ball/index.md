@@ -44,9 +44,23 @@ Lade dir alle drei Dateien herunter, Bild und Sound brauchst du für deine App:
 
 <details>
   <summary>Anleitung direkt hier ansehen</summary>
-  <iframe src="MIT_APP_Inventor.pdf" title="Anleitung: Santas Magic 8 Ball" width="100%" height="600" loading="lazy"></iframe>
+  <iframe id="anleitung-pdf" src="MIT_APP_Inventor.pdf#navpanes=0&view=FitH" title="Anleitung: Santas Magic 8 Ball" style="width:100%;height:80vh" allow="fullscreen" loading="lazy"></iframe>
+  <p>
+    <button id="anleitung-vollbild" type="button" hidden style="padding:6px 14px;margin-right:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--entry);color:var(--primary);cursor:pointer">Vollbild</button>
+    <a href="MIT_APP_Inventor.pdf" target="_blank" rel="noopener">In neuem Tab öffnen</a>
+  </p>
   <p>Du siehst nichts oder nur die erste Seite? Dann lade dir die Anleitung oben herunter.</p>
 </details>
+<script>
+  // Knopf nur zeigen, wenn der Browser Vollbild kann und PDFs selbst anzeigt
+  (function () {
+    var button = document.getElementById("anleitung-vollbild");
+    var pdf = document.getElementById("anleitung-pdf");
+    if (!document.fullscreenEnabled || navigator.pdfViewerEnabled === false) return;
+    button.hidden = false;
+    button.addEventListener("click", function () { pdf.requestFullscreen(); });
+  })();
+</script>
 {{< /rawhtml >}}
 
 ### Link zum Workshop
