@@ -21,7 +21,7 @@ Engagement für die Gesellschaft, für die Umwelt, für Wien ist gelebte Teilhab
 
 ## Das Projekt
 
-Im Rahmen der [Wiener Ehrenamtswoche](ehrenamtswoche) starten wir heuer ein auch für uns völlig neues Format. Das _CoderDojo Youth for Youth_. Wir bringen Schüler_innen der [Abteilung Informationstechnologie am TGM](tgm) mit einer Klasse des [BRG14](brg14) zusammen.
+Im Rahmen der [Wiener Ehrenamtswoche](https://www.wienxtra.at/schulevents/wiener-ehrenamtswoche/) starten wir heuer ein auch für uns völlig neues Format. Das _CoderDojo Youth for Youth_. Wir bringen Schüler_innen der [Abteilung Informationstechnologie am TGM](https://www.tgm.ac.at/?page_id=12662) mit einer Klasse des [BRG14](https://www.brg14.at/) zusammen.
 
 Unsere Mentor_innen werden den freiwillig teilnehmenden Schüler_innen des TGM dabei helfen ihre ersten eigenen Erfahrungen als ehrenamtliche Mentor_innen zu sammeln. Sie helfen uns dabei einer Klasse des BRG14 einen ersten Einblick in die Welt des Software-Engineerings zu bekommen.
 
