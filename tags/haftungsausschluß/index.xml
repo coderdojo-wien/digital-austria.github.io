@@ -9,7 +9,7 @@
       <url>https://digital-austria.at/img/digital.austria_transparent.png</url>
       <link>https://digital-austria.at/img/digital.austria_transparent.png</link>
     </image>
-    <generator>Hugo -- 0.122.0</generator>
+    <generator>Hugo</generator>
     <language>de-at</language>
     <lastBuildDate>Wed, 17 May 2023 22:06:26 +0200</lastBuildDate>
     <atom:link href="https://digital-austria.at/tags/haftungsausschlu%C3%9F/index.xml" rel="self" type="application/rss+xml" />
@@ -18,13 +18,25 @@
       <link>https://digital-austria.at/page/imprint/</link>
       <pubDate>Thu, 29 Dec 2022 15:29:30 +0100</pubDate>
       <guid>https://digital-austria.at/page/imprint/</guid>
-      <description>Medieninhaber und Herausgeber dieser Website digital.austria – Verein zur Förderung der Informationstechnologie Obmann: DI Mag. Daniel Wagner
-Bahnweg 3 Haus 1 3425 Langenlebarn Austria
-E-Mail hallo@digital-austria.at
-Rechtsform: Eintragener Verein Vereinssitz: Langenlebarn, Austria Vereinsregister Nummer: 1014456765 Vereinsstatuten: Vereinsstatuten Vereinsregisterauszug: Vereinsregisterauszug
-Zuständige Behörde: Bezirkshauptmannschaft Tulln
-Vereinszweck Der Verein, dessen Tätigkeit nicht auf Gewinn gerichtet ist, bezweckt die Förderung der Kenntnisse der Allgemeinheit über Informationstechnologie im Allgemeinen und Softwareentwicklung im Speziellen.
-Datenschutz Wir sammeln Nutzungsdaten mithilfe von Google Analytics, um den Website-Traffic zu visualisieren.</description>
+      <description>&lt;h2 id=&#34;medieninhaber-und-herausgeber-dieser-website&#34;&gt;Medieninhaber und Herausgeber dieser Website&lt;/h2&gt;
+&lt;p&gt;digital.austria – Verein zur Förderung der Informationstechnologie &lt;br&gt;
+Obmann: DI Mag. Daniel Wagner&lt;/p&gt;
+&lt;p&gt;Bahnweg 3 Haus 1 &lt;br&gt;
+3425 Langenlebarn &lt;br&gt;
+Austria&lt;/p&gt;
+&lt;p&gt;E-Mail &lt;a href=&#34;mailto:hallo@digital-austria.at&#34;&gt;hallo@digital-austria.at&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Rechtsform: Eintragener Verein &lt;br&gt;
+Vereinssitz: Langenlebarn, Austria &lt;br&gt;
+Vereinsregister Nummer: 1014456765 &lt;br&gt;
+Vereinsstatuten:  &lt;a href=&#34;https://digital-austria.at/documents/vereinsstatuten.pdf&#34;&gt;Vereinsstatuten&lt;/a&gt; &lt;br&gt;
+Vereinsregisterauszug: &lt;a href=&#34;https://digital-austria.at/documents/vereinsregisterauszug.pdf&#34;&gt;Vereinsregisterauszug&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Zuständige Behörde: Bezirkshauptmannschaft Tulln&lt;/p&gt;
+&lt;h2 id=&#34;vereinszweck&#34;&gt;Vereinszweck&lt;/h2&gt;
+&lt;p&gt;Der Verein, dessen Tätigkeit nicht auf Gewinn gerichtet ist, bezweckt die Förderung
+der Kenntnisse der Allgemeinheit über Informationstechnologie im Allgemeinen und
+Softwareentwicklung im Speziellen.&lt;/p&gt;
+&lt;h2 id=&#34;datenschutz&#34;&gt;Datenschutz&lt;/h2&gt;
+&lt;p&gt;Wir sammeln Nutzungsdaten mithilfe von Google Analytics, um den Website-Traffic zu visualisieren.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

@@ -9,7 +9,7 @@
       <url>https://digital-austria.at/img/digital.austria_transparent.png</url>
       <link>https://digital-austria.at/img/digital.austria_transparent.png</link>
     </image>
-    <generator>Hugo -- 0.122.0</generator>
+    <generator>Hugo</generator>
     <language>de-at</language>
     <lastBuildDate>Tue, 28 Mar 2023 10:08:45 +0200</lastBuildDate>
     <atom:link href="https://digital-austria.at/tags/spenden/index.xml" rel="self" type="application/rss+xml" />
@@ -18,8 +18,9 @@
       <link>https://digital-austria.at/page/sponsor/</link>
       <pubDate>Mon, 02 Jan 2023 22:14:00 +0100</pubDate>
       <guid>https://digital-austria.at/page/sponsor/</guid>
-      <description>Wer sind wir? digital.austria ist ein gemeinnütziger Verein der in ganz Österreich tätig ist, an dessen oberster Stelle Teamarbeit und Mentoring zur Vermittlung von Informationstechnologie und Programmierung an Kinder steht.
-Unsere Vision ist es, jedem Kind einem Raum zu bieten, in welchem es seine Ideen verwirklichen kann. Deswegen haben wir uns entschlossen den Kindern und Jugendlichen die Möglichkeit zu geben sich in einem sozialen Umfeld auf eine informelle, kreative Art und Weise weiterbilden zu können.</description>
+      <description>&lt;h2 id=&#34;wer-sind-wir&#34;&gt;Wer sind wir?&lt;/h2&gt;
+&lt;p&gt;digital.austria ist ein gemeinnütziger Verein der in ganz Österreich tätig ist, an dessen oberster Stelle Teamarbeit und Mentoring zur Vermittlung von Informationstechnologie und Programmierung an Kinder steht.&lt;/p&gt;
+&lt;p&gt;Unsere Vision ist es, jedem Kind einem Raum zu bieten, in welchem es seine Ideen verwirklichen kann. Deswegen haben wir uns entschlossen den Kindern und Jugendlichen die Möglichkeit zu geben sich in einem sozialen Umfeld auf eine informelle, kreative Art und Weise weiterbilden zu können. Ein Raum in dem die Erforschung von Technologie Freude macht. Doch damit das möglich ist, benötigen sie vielerorts unsere Unterstützung.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>
