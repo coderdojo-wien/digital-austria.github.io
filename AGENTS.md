@@ -11,7 +11,7 @@ The site is in German (`de-at`).
 - **Hugo** (extended) builds the site. Its version is set in `.env`, for local builds and CI alike.
 - **Docker** runs Hugo locally, with the official image `ghcr.io/gohugoio/hugo`. Use it instead of installing Hugo.
 - **PaperMod** is the theme, pinned as a Git submodule in `themes/PaperMod`. Its current master needs a minimum Hugo version, so check that before upgrading either one. Upgrades are their own change.
-- **GitHub** hosts the source, issues and CI in the public repo `coderdojo-wien/digital-austria.github.io`. It runs the workflow in `.github/workflows/gh-pages.yml`.
+- **GitHub** hosts the source, issues and CI in the public repo `coderdojo-wien/digital-austria.github.io`. It runs the workflows in `.github/workflows/`: `checks.yml` for pull requests, `gh-pages.yml` to publish `main`.
 - **GitHub Pages** serves the site from the `gh-pages` branch of the same repo, with the custom domain from `static/CNAME`. CI replaces the branch after each merge to `main`, once the checks pass, so never edit it by hand.
 
 ## Commands
@@ -36,7 +36,7 @@ Run from the repo root.
 - `pre-commit run`: check staged files. Add `--all-files` to check the whole repo.
 
 Once per clone or worktree: `git submodule update --init` (fetches the theme).
-Once per clone: `uv tool install pre-commit`, then `pre-commit install --install-hooks`.
+Once per clone: `uv tool install pre-commit --with pre-commit-uv`, then `pre-commit install --install-hooks`.
 
 In a container, `hugo server` needs `--bind 0.0.0.0` (`-b` is `--baseURL`, not `--bind`); Compose sets it. In a `git worktree`, `.git` is a file pointing outside the mount and `enableGitInfo` fails; also mount the main repo's `.git` at its host path.
 
@@ -129,11 +129,20 @@ Read [CODING_STANDARDS.md](CODING_STANDARDS.md) before you write or change an AD
 
 ## Checks
 
-`pre-commit` runs gitleaks, markdownlint, actionlint and file checks (YAML, JSON, merge conflicts, files over 5 MB) on staged files, and commitlint on the commit message. Run `uv tool install pre-commit` once, then `pre-commit install --install-hooks` once per clone. Never bypass a hook with `--no-verify`; fix the cause.
+`pre-commit` runs gitleaks, markdownlint, actionlint and file checks (YAML, JSON, merge conflicts, files over 5 MB) on staged files, and commitlint on the commit message. Run `uv tool install pre-commit --with pre-commit-uv` once, then `pre-commit install --install-hooks` once per clone. Never bypass a hook with `--no-verify`; fix the cause.
 
-CI runs the same hooks on all files, plus gitleaks on the full history. It builds the site once and checks its internal links with [lychee](https://lychee.cli.rs); on `main` it then deploys that same build.
+`.github/workflows/checks.yml` runs on every pull request:
 
-`main` is protected: changes need a pull request, and the CI jobs `lint`, `secrets` and `build` must pass. When you rename one of these jobs, the maintainer must update the required checks in the branch protection rule.
+| Job | Checks |
+| --- | --- |
+| `pre-commit` | The same hooks on all files |
+| `gitleaks` | The new commits for secrets |
+| `commitlint` | The message of every commit in the pull request, Dependabot's included |
+| `build` | The Hugo build and its internal links, with [lychee](https://lychee.cli.rs) |
+
+On `main`, `gh-pages.yml` calls the same workflow, without `commitlint`, and then deploys the build it checked.
+
+`main` is protected: changes need a pull request, and the CI jobs `pre-commit`, `gitleaks`, `commitlint` and `build` must pass. When you rename one of these jobs, the maintainer must update the required checks in the branch protection rule.
 
 ## Commit convention
 
