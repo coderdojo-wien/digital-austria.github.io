@@ -38,8 +38,3 @@ Für Schulen, welche diesmal nicht dabei sein können, haben wir auch noch weite
 {{< figure src="brg14.webp" align="center" alt="BRG 14 Linzer Straße" title="BRG 14" caption="Linzer Straße" link="https://www.brg14.at/" >}}
 
 {{< figure src="tgm-logo.webp" align="center" alt="TGM Die Schule der Technik" title="TGM" caption="Die Schule der Technik" link="https://www.tgm.ac.at/?page_id=12662" >}}
-
-
-[ehrenamtswoche]: https://www.wienxtra.at/schulevents/wiener-ehrenamtswoche/
-[tgm]: https://www.tgm.ac.at/?page_id=12662
-[brg14]: https://www.brg14.at/

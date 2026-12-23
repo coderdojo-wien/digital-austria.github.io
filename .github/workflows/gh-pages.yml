@@ -8,7 +8,42 @@ on:
   workflow_dispatch:
 
 jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
+
+      - name: Pre-commit hooks
+        env:
+          SKIP: gitleaks # Only sees staged changes; the secrets job scans the history
+        run: pipx run pre-commit==4.7.0 run --all-files --show-diff-on-failure
+
+  secrets:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # Scan the full history
+          persist-credentials: false
+
+      - name: Gitleaks
+        run: |
+          version=$(grep -A1 'gitleaks/gitleaks' .pre-commit-config.yaml | sed -n 's/.*rev: *//p')
+          docker run --rm -v "${PWD}:/repo:ro" "ghcr.io/gitleaks/gitleaks:${version}" git /repo --no-banner --redact --verbose
+
   deploy:
+    needs: [lint, secrets]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7

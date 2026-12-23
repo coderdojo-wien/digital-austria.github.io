@@ -29,7 +29,6 @@ Seither ist viel geschehen, maches hat sich verändert und weiterentwickelt. Gle
 
 > CoderDojo bietet Kindern im Alter von 8 bis 17 Jahren eine kostenlose, sichere und unterhaltsame Umgebung, um das Programmieren zu lernen. CoderDojo gibt Kindern die Möglichkeit, die Technologie zu entdecken und zu verstehen, die unsere Welt prägt.
 
-
 In regelmäßigen Treffen wird gelernt wie man Code schreibt, Webseiten entwickelt oder Apps und Spiele programmiert.
 
 Teilnehmen können Kinder und Jugendliche im Alter von 8 bis 17 Jahren. Es sind keine Vorkenntnisse notwendig und die Teilnahme ist kostenfrei.
