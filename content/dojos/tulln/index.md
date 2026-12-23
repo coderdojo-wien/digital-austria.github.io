@@ -21,11 +21,9 @@ Endlich können wir im März 2023 auch das CoderDojo Tulln starten! Eine Übersi
 
 {{< figure src="dojo.jpg" alt="Teilnehmer des Dojo probieren ihre mit einem Micro:bit entwickelten Spiele aus" title="Micro:bit beim Dojo" caption="Teilnehmer des Dojo probieren ihre mit einem Micro:bit entwickelten Spiele aus" >}}
 
-
 Nach unserem Auftakt mit einem Dojo am 24. März planen wir monatliche weitere Dojos, jeweils am vorletzten oder letzten Freitag des Monats.
 
 Die Dojos können wir in den Räumlichkeiten der [HAK Tulln][haktulln] durchführen.
-
 
 [![Logo der HAK Tulln](hht_logo.webp#center "Logo der HAK Tulln")][haktulln]
 

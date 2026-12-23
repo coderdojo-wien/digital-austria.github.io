@@ -33,13 +33,14 @@ Vereinsregisterauszug: [Vereinsregisterauszug](/documents/vereinsregisterauszug.
 
 Zuständige Behörde: Bezirkshauptmannschaft Tulln
 
-
 ## Vereinszweck
+
 Der Verein, dessen Tätigkeit nicht auf Gewinn gerichtet ist, bezweckt die Förderung
 der Kenntnisse der Allgemeinheit über Informationstechnologie im Allgemeinen und
 Softwareentwicklung im Speziellen.
 
 ## Datenschutz
+
 Wir sammeln Nutzungsdaten mithilfe von Google Analytics, um den Website-Traffic zu visualisieren.
 
 Alle Daten werden anonymisiert und wir verkaufen oder teilen keine Daten mit Dritten.
@@ -47,4 +48,5 @@ Alle Daten werden anonymisiert und wir verkaufen oder teilen keine Daten mit Dri
 Wenn Sie ablehnen, werden keinerlei Informationen gesammelt.
 
 ## Haftungsausschluss
+
 Die Informationen auf dieser Website wurden mit größtmöglicher Sorgfalt erstellt. Es können jedoch Fehler nicht vollständig ausgeschlossen werden. Wir übernehmen keine rechtliche Verantwortung oder Haftung für möglicherweise noch vorhandene ungenaue Informationen und deren Konsequenzen. Links, die auf dieser Website bereitgestellt werden, führen auch zu externen redaktionellen Angeboten. Diese Links werden als Service und nur zu Informationszwecken bereitgestellt; sie stellen keine Billigung oder Zustimmung von uns dar. Wir übernehmen keine Verantwortung für die Genauigkeit, Legalität oder den Inhalt der externen Website oder für den Inhalt von nachfolgenden Links. Wenden Sie sich an die externe Website, um Antworten auf Fragen zu ihrem Inhalt zu erhalten.

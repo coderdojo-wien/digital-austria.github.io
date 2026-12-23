@@ -25,8 +25,7 @@ weight: 30
 
 * Profil, 27. Juni 2023: [Die Sprache der Zukunft lernen](https://www.profil.at/specials/digitale-welt/die-sprache-der-zukunft-lernen/402502528)
 
-* MeinBezirk.at, 13. Mai 2023: [Programmier-Club CoderDojo zu Gast bei Dynatrace
-](https://www.meinbezirk.at/wien/c-regionauten-community/programmier-club-coderdojo-zu-gast-bei-dynatrace_a6045705)
+* MeinBezirk.at, 13. Mai 2023: [Programmier-Club CoderDojo zu Gast bei Dynatrace](https://www.meinbezirk.at/wien/c-regionauten-community/programmier-club-coderdojo-zu-gast-bei-dynatrace_a6045705)
 
 * NÖN, 2. April 2023: [CoderDojo jetzt auch in Tulln](https://www.noen.at/tulln/programmier-club-coderdojo-jetzt-auch-in-tulln-tulln-361136638)
 

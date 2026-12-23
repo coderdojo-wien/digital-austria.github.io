@@ -18,10 +18,9 @@ weight: 10
 
 # Neugierig auf Technik und Programmieren?
 
-Wolltest du immer schon wissen, wie Computer, iPad oder Smartphone funktionieren? Möchtest du Computerspiele nicht nur spielen sondern selbst programmieren? Reicht es dir nicht, deinen Status auf Facebook zu posten? Du möchtest lieber deine ganz eigene Webseite? 
+Wolltest du immer schon wissen, wie Computer, iPad oder Smartphone funktionieren? Möchtest du Computerspiele nicht nur spielen sondern selbst programmieren? Reicht es dir nicht, deinen Status auf Facebook zu posten? Du möchtest lieber deine ganz eigene Webseite?
 
 **Dann bist du richtig beim CoderDojo!**
-
 
 ## Was sind CoderDojos?
 
@@ -31,17 +30,15 @@ Die oberste Regel im CoderDojo lautet: **Unsere Projekte sind cool!** Das CoderD
 
 Im CoderDojo habt ihr Hilfe von erwachsenen Mentoren, die viel technische Erfahrung und technisches Wissen haben. Sie begleiten euch bei den ersten Schritten. Sie liefern Ideen für eure ersten Programme. Sie sind für euch da, wenn Ihr schon erfahrener seid und eigene Projekte umsetzen möchtet.
 
-
 ## Wie läuft ein CoderDojo ab?
 
 **Ihr kommt vorbei, wenn ihr Lust und Zeit habt.**
 
-**Wiener Dojos finden in der Regel alle zwei wöchentlich statt. Tullner Dojos üblicherweise am letzten Freitag im Monat. **
+**Wiener Dojos finden in der Regel alle zwei wöchentlich statt. Tullner Dojos üblicherweise am letzten Freitag im Monat.**
 
 Wenn ihr regelmäßig kommt, freut uns das besonders. Es gibt aber keine Verpflichtung, bei jedem Termin dabeizusein. Für den ersten Besuch ist eine Anmeldung notwendig. Nach Erhalt eines Mitgliedsausweis ist keine Anmeldung mehr nötig. Ihr kommt wenn ihr Zeit und Lust habt.
 
 Bitte schaut mit euren Eltern die [Informationen für Eltern]({{< relref "/infos/eltern" >}}) aufmerksam durch. Falls Ihr jünger als 13 Jahre alt seid, muss eine erwachsene Begleitperson mit euch zum CoderDojo kommen und die ganze Zeit anwesend bleiben.
-
 
 ## Was wird beim CoderDojo gemacht?
 
@@ -77,7 +74,6 @@ Im CoderDojo könnt ihr natürlich auch professionelle Programmiersprachen wie P
 
 Wir bemühen uns, immer wieder Gäste einzuladen, die besonders spannende Themen im Rahmen von Thementagen vorstellen. Das bringt euch sicher auf spannende Ideen für zukünftige Projekte.
 
-
 ## Die Regeln im CoderDojo
 
 Jede Gemeinschaft braucht ein paar Regeln, damit sie funktioniert. Hier sind unsere CoderDojo Regeln:
@@ -90,7 +86,6 @@ Jede Gemeinschaft braucht ein paar Regeln, damit sie funktioniert. Hier sind uns
 1. Wir halten uns an Gesetze und Regeln. Computerkriminalität jeder Art ist tabu.
 1. Wir gehen sorgfältig mit unseren Geräten um.
 1. Wir teilen unsere Arbeitsergebnisse, damit andere davon lernen oder darauf aufbauen können.
-
 
 ## Neugierig geworden?
 

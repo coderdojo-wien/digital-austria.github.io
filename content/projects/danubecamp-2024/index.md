@@ -26,4 +26,4 @@ Scratch Studio: [CoderDojo Tulln](https://scratch.mit.edu/studios/34969063)
 
 Coding Environment: [Scratch](https://scratch.mit.edu)
 
-Learning Cards: [Game development ](01_Youth-Hackathon_Lernkarten_Game-Design_Gesamt.pdf)
+Learning Cards: [Game development](01_Youth-Hackathon_Lernkarten_Game-Design_Gesamt.pdf)
