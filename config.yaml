@@ -40,7 +40,7 @@ params:
   keywords: [Blog, "Coding for Kids", "Programmieren für Kinder", "CoderDojo", "Tulln", "Wien", "Software", "Scratch", "micro:bit", "Python", ".Net", "Java", "C#", "Make Code"]
   author: Me
   # author: ["Daniel", "Carlo", "Rigerta", "Kathi"] # multiple authors
-  images: ["/img/digital.austria_transparent.png", "/img/profile-image.web", "/img/logo.webp", "/img/coderdojo-tulln.png", "/img/coderdojo-wien.png"]
+  images: ["/img/profile-image.webp", "/img/logo.webp", "/img/coderdojo-tulln.webp", "/img/coderdojo-wien.webp"]
   DateFormat: "January 2, 2006"
   defaultTheme: auto # dark, light
   disableThemeToggle: false
