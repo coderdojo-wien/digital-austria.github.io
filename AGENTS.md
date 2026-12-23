@@ -1,40 +1,92 @@
 # AGENTS.md
 
-## Overview
+## Project
 
-Source of the website for "digital.austria – Verein zur Förderung der Informationstechnologie" (<https://digital-austria.at>). Site content is in German (de-at).
+Website of digital.austria – Verein zur Förderung der Informationstechnologie, live at https://digital-austria.at. The association runs CoderDojo Wien and CoderDojo Tulln, and the site addresses kids and teens, parents, mentors, schools and sponsors.
 
-## Stack
+The site is in German (`de-at`).
 
-- Hugo (extended); the version is pinned in `.env` (`HUGO_VERSION`) and used by CI
-- Theme [PaperMod](https://github.com/adityatelange/hugo-PaperMod) as a Git submodule in `themes/PaperMod`. **Do not modify it**; override files in `layouts/` instead
-- Custom partials in `layouts/_partials/` and shortcodes in `layouts/_shortcodes/`. The cookie consent banner (`cookie-consent.html`) is currently commented out in `extend_head.html`
+## Tech stack
 
-## Layout
+- **Hugo** (extended) builds the site. Its version is set in `.env`, for local builds and CI alike.
+- **Docker** runs Hugo locally, with the official image `ghcr.io/gohugoio/hugo`. Use it instead of installing Hugo.
+- **PaperMod** is the theme, pinned as a Git submodule in `themes/PaperMod`. Its current master needs a minimum Hugo version, so check that before upgrading either one. Upgrades are their own change.
+- **GitHub** hosts the source, issues and CI in the public repo `coderdojo-wien/digital-austria.github.io`. It runs the workflow in `.github/workflows/gh-pages.yml`.
+- **GitHub Pages** serves the site from the `gh-pages` branch of the same repo, with the custom domain from `static/CNAME`. CI replaces the branch after each merge to `main`, once the checks pass, so never edit it by hand.
 
-- `content/`: pages and posts (`posts/`, `dojos/`, `infos/`, `page/`, `projects/`)
-- `data/events.json`, `data/mentors.json`: data rendered by partials
-- `static/`: images, documents, favicons, `CNAME`
-- `config.yaml`: site configuration
+## Commands
 
-## Local development
+Run from the repo root.
 
-    git submodule update --init      # theme at the committed version; it must match the pinned Hugo
-    docker compose up                # http://localhost:1313/
+- `docker compose up`: live preview on http://localhost:1313/. It runs until stopped, so start it in the background.
+- One-shot build into `public/`, same command as CI:
 
-Without Compose:
+  ```bash
+  . ./.env && docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/project" -w /project ghcr.io/gohugoio/hugo:v${HUGO_VERSION} --minify
+  ```
 
-    . ./.env
-    docker run -it --rm -p 1313:1313 -v "$PWD":/project \
-      ghcr.io/gohugoio/hugo:v${HUGO_VERSION} server --bind 0.0.0.0 --buildDrafts
+  Use this to verify a change. The image's entrypoint is `hugo`, so pass only the arguments.
+- `pre-commit run`: check staged files. Add `--all-files` to check the whole repo.
 
-The official image is the extended edition and its entrypoint is `hugo`, so pass only the arguments.
+Once per clone or worktree: `git submodule update --init` (fetches the theme).
+Once per clone: `uv tool install pre-commit`, then `pre-commit install --install-hooks`.
 
-`--bind 0.0.0.0` is required inside a container (`-b` is `--baseURL`, not `--bind`); without it the server isn't reachable from the host or Windows. A local Hugo works too: `hugo server --buildDrafts`, using the version from `.env`.
-
-In a `git worktree`, `.git` is a file pointing outside the mount and `enableGitInfo` fails in the container; also mount the main repo's `.git` at its host path.
+In a container, `hugo server` needs `--bind 0.0.0.0` (`-b` is `--baseURL`, not `--bind`); Compose sets it. In a `git worktree`, `.git` is a file pointing outside the mount and `enableGitInfo` fails; also mount the main repo's `.git` at its host path.
 
 `public/` and `resources/_gen/` are generated; never commit them.
+
+## Where to change things
+
+- **Theme:** leave `themes/PaperMod` untouched, it is a Git submodule. Override its files under the same path in `layouts/` or `assets/`, such as `layouts/_partials/` and `assets/css/extended/`.
+- **Events:** edit `data/events.json`. The home page renders it through `layouts/_partials/events.html`.
+- **Mentors:** edit `data/mentors.json`. The about page renders it through `layouts/_shortcodes/mentors.html`.
+- **Home page:** buttons and dojo logos are `params.profileMode` in `config.yaml`; the layout is `layouts/_partials/index_profile.html`.
+- **Menus:** `menu.main` in `config.yaml`.
+- **Cookie banner:** `layouts/_partials/cookie-consent.html`. It is currently commented out in `extend_head.html`.
+
+## Content rules
+
+- This repo is public, and so is everything the build produces. Keep personal details of kids, parents and mentors out of the repo, its commits, pull requests and issues, unless they are approved for the website.
+- Use only facts found in this repo or given by the maintainer. Ask when a date, place, partner, figure or name is missing.
+- Change the legal pages (`content/page/imprint/`) only when asked.
+- Downloads for a page, such as workshop handouts, go in its page folder next to `index.md`.
+
+## Images
+
+Default to the page folder, as a Hugo page bundle.
+
+| Location | Use for | Embed as |
+| --- | --- | --- |
+| Page folder, next to `index.md` | Images used on one page only | `{{< figure src="name.webp" alt="Alt text" >}}` or `![Alt text](name.webp)` |
+| `static/img/` | Images used on several pages, or by config, data or templates, such as logos, partners, mentors and events | `/img/name.webp` |
+
+- **Alt text:** write it in German and say what the image shows. For a linked image, name the link's target.
+- **Files:** WebP for photos, SVG for logos, descriptive lowercase names, at most about 1600 px wide. The hooks reject new files over 5 MB.
+- **Cover images:** set `cover.image` in the front matter, with `relative: true` for an image in the page folder. `hidden: true` keeps it out of the page itself.
+- **Check:** look at new images in the preview. The build doesn't report a wrong path.
+- **Rights:** use only images the maintainer supplied or approved, because rights and consent of the people shown must be cleared.
+- **Children:** a photo in which a child can be recognised needs the written consent of the parents or guardians for publication on this website. Add one only when the maintainer confirms that consent.
+- **Existing images:** leave existing images where they are unless asked, because moving them changes their URLs.
+- **`static/`:** only for files served unchanged at a fixed address, such as images shared across pages, favicons and `CNAME`.
+
+## Search and AI visibility
+
+Write for the reader first. Search engines and AI assistants both rely on clear, specific text that can be quoted on its own.
+
+- **Title:** specific to the page and understandable without the menu around it.
+- **Description:** give each page its own `description` in the front matter, around 150 characters. Without one, the page falls back to the generic site description.
+- **Opening:** say in the first paragraph what the page offers, for whom and by whom.
+- **Headings:** start at `##`, since the title is already the page's `#`. Use headings that name the topic or the reader's question.
+- **Facts:** name dojos, places, dates and partners in the text, not only in images.
+- **Links:** link related pages with `relref` and link text that names the target.
+- **Moved pages:** keep URLs stable. If one must change, add the old path to `aliases` in the front matter.
+- **Generated files:** the sitemap, `robots.txt` and the search index come from templates. Change the template or the config, never the output in `public/`.
+
+## Definition of done
+
+- The build succeeds: `hugo --minify` with the Hugo version from `.env`, same command as CI.
+- Hooks pass.
+- The work is committed on a feature branch, not on `main`.
 
 ## Git workflow
 
@@ -62,16 +114,6 @@ Name branches `<prefix>/<issue-number>-<short-kebab-description>` (omit the numb
 | `docs/` | Documentation only |
 | `chore/` | Tooling, dependencies, CI, config |
 | `prototype/` | Throwaway prototypes; never merged |
-
-## Definition of done
-
-- The build succeeds: `hugo --minify` with the Hugo version from `.env`, same command as CI.
-- Hooks pass.
-- The work is committed on a feature branch, not on `main`.
-
-## Deployment
-
-[.github/workflows/gh-pages.yml](.github/workflows/gh-pages.yml) builds on every push and PR (`hugo --minify`). Only changes merged into `main` deploy, to the `gh-pages` branch (GitHub Pages, custom domain through `static/CNAME`).
 
 ## Coding standards
 
