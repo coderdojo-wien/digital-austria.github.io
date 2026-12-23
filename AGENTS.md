@@ -75,7 +75,7 @@ Name branches `<prefix>/<issue-number>-<short-kebab-description>` (omit the numb
 
 ## Coding standards
 
-Read [CODING_STANDARDS.md](CODING_STANDARDS.md) before you write or change an ADR.
+Read [CODING_STANDARDS.md](CODING_STANDARDS.md) before you write or change an ADR, commit an incompatible change, or tag a release.
 
 ## Checks
 
