@@ -44,3 +44,21 @@ In a `git worktree`, `.git` is a file pointing outside the mount and `enableGitI
 ## Deployment
 
 [.github/workflows/gh-pages.yml](.github/workflows/gh-pages.yml) builds on every push and PR (`hugo --minify`). Only changes merged into `main` deploy, to the `gh-pages` branch (GitHub Pages, custom domain through `static/CNAME`).
+
+## Coding standards
+
+Read [CODING_STANDARDS.md](CODING_STANDARDS.md) before you write or change an ADR.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in this repo's GitHub Issues, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default triage roles, each label named after its role. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` + `docs/adr/`. ADRs use the MADR templates in `docs/adr/`. See `docs/agents/domain.md`.
