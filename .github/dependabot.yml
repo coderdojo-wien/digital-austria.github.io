@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # Bump by hand: the Hugo version in .env, the PaperMod submodule (tied to a
+  # Bump by hand: the Hugo and lychee versions in .env, the PaperMod submodule (tied to a
   # Hugo range), commitlint in .pre-commit-config.yaml, and the pre-commit
   # version in gh-pages.yml.
   - package-ecosystem: github-actions

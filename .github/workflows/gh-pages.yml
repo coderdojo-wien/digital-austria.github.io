@@ -7,6 +7,13 @@ on:
   pull_request:
   workflow_dispatch:
 
+# One run at a time per branch, so quick merges can't deploy over each other.
+# Re-running an old run on main still deploys its old commit.
+# A deploy is never interrupted; a pull request only needs the result of its last push.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   lint:
     runs-on: ubuntu-24.04
@@ -42,33 +49,63 @@ jobs:
           version=$(grep -A1 'gitleaks/gitleaks' .pre-commit-config.yaml | sed -n 's/.*rev: *//p')
           docker run --rm -v "${PWD}:/repo:ro" "ghcr.io/gitleaks/gitleaks:${version}" git /repo --no-banner --redact --verbose
 
-  deploy:
-    needs: [lint, secrets]
+  build:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
         with:
           submodules: true  # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
+          persist-credentials: false
 
       - name: Read .env
-        id: hugo-version
+        id: versions
         run: |
           . ./.env
           echo "HUGO_VERSION=${HUGO_VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "LYCHEE_VERSION=${LYCHEE_VERSION}" >> "${GITHUB_OUTPUT}"
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '${{ steps.hugo-version.outputs.HUGO_VERSION }}'
+          hugo-version: '${{ steps.versions.outputs.HUGO_VERSION }}'
           extended: true
 
       - name: Build
         run: hugo --minify
 
+      - name: Check internal links
+        env:
+          LYCHEE_VERSION: ${{ steps.versions.outputs.LYCHEE_VERSION }}
+        run: docker run --rm -v "${PWD}:/project:ro" -w /project "lycheeverse/lychee:${LYCHEE_VERSION}" public
+
+      - name: Upload the checked site
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: public
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 7
+
+  deploy:
+    needs: [lint, secrets, build]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # Push to gh-pages
+    steps:
+      - name: Download the checked site
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: public
+
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
-        if: github.ref == 'refs/heads/main'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
