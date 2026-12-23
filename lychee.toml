@@ -1,0 +1,17 @@
+# Checks the internal links of the built site in public/, locally and in CI.
+# The paths match the container's mount, see "Commands" in AGENTS.md.
+
+# External links are not checked.
+offline = true
+no_progress = true
+
+# public/ is in .gitignore, which lychee would otherwise skip.
+no_ignore = true
+
+root_dir = "/project/public"
+# A folder without its own page is a 404 on GitHub Pages.
+index_files = ["index.html"]
+include_fragments = "anchor-only"
+
+# The theme writes many internal links with the full domain; check them in the build.
+remap = ['^https?://(www\.)?digital-austria\.at(/|$) file:///project/public/']

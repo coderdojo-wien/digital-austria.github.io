@@ -26,6 +26,13 @@ Run from the repo root.
   ```
 
   Use this to verify a change. The image's entrypoint is `hugo`, so pass only the arguments.
+- Check the internal links of that build, same command as CI. It reads `lychee.toml`:
+
+  ```bash
+  . ./.env && docker run --rm -v "$PWD:/project:ro" -w /project lycheeverse/lychee:${LYCHEE_VERSION} public
+  ```
+
+  Empty `public/` before the build, since Hugo leaves files of deleted pages there and they hide broken links.
 - `pre-commit run`: check staged files. Add `--all-files` to check the whole repo.
 
 Once per clone or worktree: `git submodule update --init` (fetches the theme).
@@ -63,7 +70,7 @@ Default to the page folder, as a Hugo page bundle.
 - **Alt text:** write it in German and say what the image shows. For a linked image, name the link's target.
 - **Files:** WebP for photos, SVG for logos, descriptive lowercase names, at most about 1600 px wide. The hooks reject new files over 5 MB.
 - **Cover images:** set `cover.image` in the front matter, with `relative: true` for an image in the page folder. `hidden: true` keeps it out of the page itself.
-- **Check:** look at new images in the preview. The build doesn't report a wrong path.
+- **Check:** look at new images in the preview. The build doesn't report a wrong path; the link check does, except for images only used in social media previews.
 - **Rights:** use only images the maintainer supplied or approved, because rights and consent of the people shown must be cleared.
 - **Children:** a photo in which a child can be recognised needs the written consent of the parents or guardians for publication on this website. Add one only when the maintainer confirms that consent.
 - **Existing images:** leave existing images where they are unless asked, because moving them changes their URLs.
@@ -85,6 +92,7 @@ Write for the reader first. Search engines and AI assistants both rely on clear,
 ## Definition of done
 
 - The build succeeds: `hugo --minify` with the Hugo version from `.env`, same command as CI.
+- The link check on that build passes.
 - Hooks pass.
 - The work is committed on a feature branch, not on `main`.
 
@@ -123,7 +131,9 @@ Read [CODING_STANDARDS.md](CODING_STANDARDS.md) before you write or change an AD
 
 `pre-commit` runs gitleaks, markdownlint, actionlint and file checks (YAML, JSON, merge conflicts, files over 5 MB) on staged files, and commitlint on the commit message. Run `uv tool install pre-commit` once, then `pre-commit install --install-hooks` once per clone. Never bypass a hook with `--no-verify`; fix the cause.
 
-CI runs the same hooks on all files, plus gitleaks on the full history.
+CI runs the same hooks on all files, plus gitleaks on the full history. It builds the site once and checks its internal links with [lychee](https://lychee.cli.rs); on `main` it then deploys that same build.
+
+`main` is protected: changes need a pull request, and the CI jobs `lint`, `secrets` and `build` must pass. When you rename one of these jobs, the maintainer must update the required checks in the branch protection rule.
 
 ## Commit convention
 
