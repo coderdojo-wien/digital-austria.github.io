@@ -8,7 +8,7 @@ Source of the website for "digital.austria – Verein zur Förderung der Informa
 
 - Hugo (extended); the version is pinned in `.env` (`HUGO_VERSION`) and used by CI
 - Theme [PaperMod](https://github.com/adityatelange/hugo-PaperMod) as a Git submodule in `themes/PaperMod`. **Do not modify it**; override files in `layouts/` instead
-- Custom partials in `layouts/partials/`, including the cookie consent banner (`cookie-consent.html`, included through `extend_head.html`)
+- Custom partials in `layouts/_partials/` and shortcodes in `layouts/_shortcodes/`. The cookie consent banner (`cookie-consent.html`) is currently commented out in `extend_head.html`
 
 ## Layout
 
@@ -38,8 +38,36 @@ In a `git worktree`, `.git` is a file pointing outside the mount and `enableGitI
 
 ## Git workflow
 
-- Never push directly to `main`
-- Work on feature branches (`feature/...`) or hotfix branches (`hotfix/...`) and open a GitHub pull request into `main`
+GitHub Flow. `main` is protected and always deployable: merging to it publishes https://digital-austria.at.
+
+1. Branch from an up-to-date `main`, with a short descriptive name. One branch per change, and one agent per branch.
+2. Commit on the branch.
+3. When asked, push and open a pull request to `main` with `gh pr create`. CI must pass.
+4. A human merges. Delete the branch afterwards.
+
+When a skill says "commit to the current branch", that means this feature branch, never `main`.
+
+Leave pushing to the maintainer: they review commits locally and might amend or rewrite them before pushing. Push only when asked, and check `git log` and `git status` first when adding commits to a branch they may have reviewed or changed locally.
+
+A change beyond the issue's scope (e.g. to another page) goes in its own commit on the same branch, one per page, without the issue's number.
+
+Name branches `<prefix>/<issue-number>-<short-kebab-description>` (omit the number when there's no issue), e.g. `content/12-xmas-workshop`.
+
+| Prefix | Use for |
+| --- | --- |
+| `content/` | Page texts, events, images |
+| `feature/` | New functionality |
+| `fix/` | Bug fixes |
+| `refactor/` | Behaviour-preserving code changes |
+| `docs/` | Documentation only |
+| `chore/` | Tooling, dependencies, CI, config |
+| `prototype/` | Throwaway prototypes; never merged |
+
+## Definition of done
+
+- The build succeeds: `hugo --minify` with the Hugo version from `.env`, same command as CI.
+- Hooks pass.
+- The work is committed on a feature branch, not on `main`.
 
 ## Deployment
 
@@ -48,6 +76,22 @@ In a `git worktree`, `.git` is a file pointing outside the mount and `enableGitI
 ## Coding standards
 
 Read [CODING_STANDARDS.md](CODING_STANDARDS.md) before you write or change an ADR.
+
+## Checks
+
+`pre-commit` runs gitleaks, markdownlint, actionlint and file checks (YAML, JSON, merge conflicts, files over 5 MB) on staged files, and commitlint on the commit message. Run `uv tool install pre-commit` once, then `pre-commit install --install-hooks` once per clone. Never bypass a hook with `--no-verify`; fix the cause.
+
+CI runs the same hooks on all files, plus gitleaks on the full history.
+
+## Commit convention
+
+This repository enforces its commit convention with commitlint.
+
+- Read the rules before committing: `npx commitlint --print-config json`
+- Validate a message before using it: `printf '%s' "<message>" | npx commitlint`
+  (exit 0 = valid)
+- If the commit-msg hook rejects a commit, fix the rules named in brackets
+  (e.g. `[subject-case]`) and retry. Never use `git commit --no-verify`.
 
 ## Agent skills
 
