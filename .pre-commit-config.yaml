@@ -26,10 +26,15 @@ repos:
     hooks:
       - id: check-yaml
       - id: check-json
+      # Without these arguments, the next two check nothing in CI, where no
+      # merge is in progress and no file is staged.
       - id: check-merge-conflict
+        args: [--assume-in-merge]
       - id: check-added-large-files
         # Workshop handouts (PDFs, images, sounds) live in page bundles.
-        args: [--maxkb=5120]
+        args: [--maxkb=5120, --enforce-all]
+        # Published before the limit.
+        exclude: ^content/projects/danubecamp-2024/01_Youth-Hackathon_Lernkarten_Game-Design_Gesamt\.pdf$
 
   - repo: local
     hooks:

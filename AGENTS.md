@@ -11,7 +11,7 @@ The site is in German (`de-at`).
 - **Hugo** (extended) builds the site. Its version is set in `.env`, for local builds and CI alike.
 - **Docker** runs Hugo locally, with the official image `ghcr.io/gohugoio/hugo`. Use it instead of installing Hugo.
 - **PaperMod** is the theme, pinned as a Git submodule in `themes/PaperMod`. Its current master needs a minimum Hugo version, so check that before upgrading either one. Upgrades are their own change.
-- **GitHub** hosts the source, issues and CI in the public repo `coderdojo-wien/digital-austria.github.io`. It runs the workflows in `.github/workflows/`: `checks.yml` for pull requests, `gh-pages.yml` to publish `main`.
+- **GitHub** hosts the source, issues and CI in the public repo `coderdojo-wien/digital-austria.github.io`. It runs the workflows in `.github/workflows/`: `checks.yml` checks pull requests, `gh-pages.yml` runs the same checks on `main` and publishes it.
 - **GitHub Pages** serves the site from the `gh-pages` branch of the same repo, with the custom domain from `static/CNAME`. CI replaces the branch after each merge to `main`, once the checks pass, so never edit it by hand.
 
 ## Commands
