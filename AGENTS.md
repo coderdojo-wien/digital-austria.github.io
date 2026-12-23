@@ -9,36 +9,37 @@ The site is in German (`de-at`).
 ## Tech stack
 
 - **Hugo** (extended) builds the site. Its version is set in `.env`, for local builds and CI alike.
-- **Docker** runs Hugo locally, with the official image `ghcr.io/gohugoio/hugo`. Use it instead of installing Hugo.
+- **Container runtime:** Docker or Podman runs Hugo locally, through `run.sh` or `run.ps1`, with the official image `ghcr.io/gohugoio/hugo`. Use these scripts instead of installing Hugo. They pick Docker first when both are installed.
 - **PaperMod** is the theme, pinned as a Git submodule in `themes/PaperMod`. Its current master needs a minimum Hugo version, so check that before upgrading either one. Upgrades are their own change.
 - **GitHub** hosts the source, issues and CI in the public repo `coderdojo-wien/digital-austria.github.io`. It runs the workflows in `.github/workflows/`: `checks.yml` checks pull requests, `gh-pages.yml` runs the same checks on `main` and publishes it.
 - **GitHub Pages** serves the site from the `gh-pages` branch of the same repo, with the custom domain from `static/CNAME`. CI replaces the branch after each merge to `main`, once the checks pass, so never edit it by hand.
 
 ## Commands
 
-Run from the repo root.
+Run from the repo root. Commands are shown for `run.sh`; in PowerShell use `run.ps1` with `-Build` and `-Engine`.
 
-- `docker compose up`: live preview on http://localhost:1313/. It runs until stopped, so start it in the background.
-- One-shot build into `public/`, same command as CI:
-
-  ```bash
-  . ./.env && docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/project" -w /project ghcr.io/gohugoio/hugo:v${HUGO_VERSION} --minify
-  ```
-
-  Use this to verify a change. The image's entrypoint is `hugo`, so pass only the arguments.
+- `./run.sh`: live preview on http://localhost:1313/, drafts included. It runs until stopped, so start it in the background.
+- `./run.sh --build`: one-shot build into an emptied `public/`, same command as CI. Use this to verify a change.
+- `--engine docker|podman`: choose the engine, for either command.
 - Check the internal links of that build, same command as CI. It reads `lychee.toml`:
 
   ```bash
   . ./.env && docker run --rm -v "$PWD:/project:ro" -w /project lycheeverse/lychee:${LYCHEE_VERSION} public
   ```
 
-  Empty `public/` before the build, since Hugo leaves files of deleted pages there and they hide broken links.
+  With Podman, replace `docker` with `podman`.
 - `pre-commit run`: check staged files. Add `--all-files` to check the whole repo.
 
 Once per clone or worktree: `git submodule update --init` (fetches the theme).
 Once per clone: `uv tool install pre-commit --with pre-commit-uv`, then `pre-commit install --install-hooks`.
 
-In a container, `hugo server` needs `--bind 0.0.0.0` (`-b` is `--baseURL`, not `--bind`); Compose sets it. In a `git worktree`, `.git` is a file pointing outside the mount and `enableGitInfo` fails; also mount the main repo's `.git` at its host path.
+The scripts also work in a `git worktree`: they mount the main repo's Git data, which `enableGitInfo` needs. Keep `run.sh` and `run.ps1` in step.
+
+Agents may run the preview, the build, the link check and pre-commit without asking. They never:
+
+- push to `gh-pages`
+- edit generated output (`public/`, `resources/_gen/`)
+- change the theme submodule
 
 `public/` and `resources/_gen/` are generated; never commit them.
 
@@ -49,7 +50,7 @@ In a container, `hugo server` needs `--bind 0.0.0.0` (`-b` is `--baseURL`, not `
 - **Mentors:** edit `data/mentors.json`. The about page renders it through `layouts/_shortcodes/mentors.html`.
 - **Home page:** buttons and dojo logos are `params.profileMode` in `config.yaml`; the layout is `layouts/_partials/index_profile.html`.
 - **Menus:** `menu.main` in `config.yaml`.
-- **Cookie banner:** `layouts/_partials/cookie-consent.html`. It is currently commented out in `extend_head.html`.
+- **Cookie banner:** `layouts/_partials/cookie-consent.html`. It is commented out in `extend_head.html` on purpose. Don't re-enable it without explicit instruction.
 
 ## Content rules
 
@@ -91,7 +92,7 @@ Write for the reader first. Search engines and AI assistants both rely on clear,
 
 ## Definition of done
 
-- The build succeeds: `hugo --minify` with the Hugo version from `.env`, same command as CI.
+- The build succeeds: `./run.sh --build`.
 - The link check on that build passes.
 - Hooks pass.
 - The work is committed on a feature branch, not on `main`.

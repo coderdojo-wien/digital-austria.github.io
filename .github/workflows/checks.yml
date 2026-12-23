@@ -111,7 +111,7 @@ jobs:
           extended: true
 
       - name: Build
-        run: hugo --minify
+        run: hugo build --minify --cleanDestinationDir # As in run.sh and run.ps1
 
       - name: Check internal links
         env:
