@@ -9,7 +9,7 @@ Rules for changes to this repository, in addition to [AGENTS.md](AGENTS.md).
 | [CommonMark](https://spec.commonmark.org/), [GitHub Flavored Markdown](https://github.github.com/gfm/) via [markdownlint](https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md) | Pages in `content/`, README, AGENTS.md and all documents under `docs/`. Hugo pages may use inline HTML, bare URLs and a `#` heading in the body (`.markdownlint-cli2.yaml`) | markdownlint-cli2 | pre-commit, CI |
 | [MADR 4](https://adr.github.io/madr/) | ADRs in `docs/adr/`, see [Architectural decision records](#architectural-decision-records) | Reviewer | review |
 | [MADR markdownlint configuration](https://github.com/adr/madr/blob/develop/.github/workflows/lint.yaml) | ADRs are linted with MADR's configuration (`docs/adr/.markdownlint.yml`: line length and duplicate headings allowed); the bare templates are excluded, as in MADR's own workflow | markdownlint-cli2 | pre-commit, CI |
-| [Conventional Commits](https://www.conventionalcommits.org/) | Commit messages, see AGENTS.md | commitlint | pre-commit |
+| [Conventional Commits](https://www.conventionalcommits.org/) | Commit messages, see AGENTS.md | commitlint | pre-commit, CI |
 | [Semantic Versioning 2.0.0](https://semver.org/) | Versions and tags, see [Versioning](#versioning) | Reviewer | review |
 | [Secrets Management](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html), [CWE-798](https://cwe.mitre.org/data/definitions/798.html) | No credentials in the repo or its history | gitleaks | pre-commit, CI |
 | [GitHub Actions workflow syntax](https://docs.github.com/actions/reference/workflows-and-actions/workflow-syntax) | Workflows in `.github/workflows/` | actionlint | pre-commit, CI |

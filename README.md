@@ -9,7 +9,7 @@ You need Git, [uv](https://docs.astral.sh/uv/), and Docker. Hugo itself runs in 
 ```bash
 git clone --recurse-submodules https://github.com/coderdojo-wien/digital-austria.github.io.git
 cd digital-austria.github.io
-uv tool install pre-commit
+uv tool install pre-commit --with pre-commit-uv
 pre-commit install --install-hooks
 docker compose up
 ```
@@ -25,6 +25,31 @@ Page texts are in `content/`, one folder per page with its images and downloads.
 3. Commit with a [Conventional Commits](https://www.conventionalcommits.org/) message, such as `feat: add workshop page`. The hooks check your files and the message.
 4. Open a pull request. Once the checks pass and it is merged, the site is published automatically.
 
-### More details
+## Checks
+
+[pre-commit](https://pre-commit.com/) checks every commit:
+
+| Hook | Checks |
+| --- | --- |
+| gitleaks | staged changes for secrets |
+| markdownlint-cli2 | Markdown files against `.markdownlint-cli2.yaml`, ADRs against `docs/adr/.markdownlint.yml` |
+| actionlint | the workflows in `.github/workflows/` |
+| check-yaml, check-json | the syntax of YAML and JSON files |
+| check-merge-conflict | leftover merge conflict markers |
+| check-added-large-files | new files over 5 MB |
+| commitlint | the commit message against `.commitlintrc.yaml` |
+
+Set up once per clone, as in [Getting started](#getting-started):
+
+1. Install pre-commit with uv: `uv tool install pre-commit --with pre-commit-uv`. Update it with `uv tool upgrade pre-commit`.
+2. Run `pre-commit install --install-hooks`.
+
+Run all hooks on all files with `pre-commit run --all-files`. If a hook changed files, stage them and commit again. Never bypass a hook with `--no-verify`; fix the cause.
+
+The workflow `.github/workflows/checks.yml` runs the same checks on every pull request, with gitleaks over the new commits and commitlint over their messages. It also builds the site and checks its internal links.
+
+Dependabot opens weekly pull requests for GitHub Actions and hooks (`.github/dependabot.yml`).
+
+## More details
 
 [AGENTS.md](AGENTS.md) describes the tech stack, the checks and the Git workflow in detail, for people as well as coding agents.
