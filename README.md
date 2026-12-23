@@ -4,15 +4,17 @@ Website of digital.austria, Verein zur Förderung der Informationstechnologie, l
 
 ## Getting started
 
-You need Git, [uv](https://docs.astral.sh/uv/), and Docker. Hugo itself runs in a container.
+You need Git, [uv](https://docs.astral.sh/uv/), and Docker or Podman. Hugo itself runs in a container.
 
 ```bash
 git clone --recurse-submodules https://github.com/coderdojo-wien/digital-austria.github.io.git
 cd digital-austria.github.io
 uv tool install pre-commit --with pre-commit-uv
 pre-commit install --install-hooks
-docker compose up
+./run.sh
 ```
+
+In PowerShell, use `./run.ps1` instead of `./run.sh`. If Windows blocks the script, run `powershell -ExecutionPolicy Bypass -File run.ps1`.
 
 The preview runs at <http://localhost:1313/> until you press Ctrl+C.
 
@@ -21,7 +23,7 @@ The preview runs at <http://localhost:1313/> until you press Ctrl+C.
 Page texts are in `content/`, one folder per page with its images and downloads. Events are in `data/events.json`.
 
 1. Create a branch from `main`.
-2. Make the change and check it in the preview.
+2. Make the change and check it in the preview. `./run.sh --build` (PowerShell: `./run.ps1 -Build`) runs the same build as CI.
 3. Commit with a [Conventional Commits](https://www.conventionalcommits.org/) message, such as `feat: add workshop page`. The hooks check your files and the message.
 4. Open a pull request. Once the checks pass and it is merged, the site is published automatically.
 
