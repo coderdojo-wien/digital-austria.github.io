@@ -57,4 +57,4 @@ Dependabot opens weekly pull requests for GitHub Actions and hooks (`.github/dep
 
 ## More details
 
-[AGENTS.md](AGENTS.md) describes the tech stack, the checks and the Git workflow in detail, for people as well as coding agents.
+[AGENTS.md](AGENTS.md) describes the tech stack, the checks and the Git workflow in detail, for people as well as coding agents. [docs/agents/content.md](docs/agents/content.md) has the rules for page texts and images.
