@@ -108,7 +108,6 @@ jobs:
         uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: '${{ steps.versions.outputs.HUGO_VERSION }}'
-          extended: true
 
       - name: Build
         run: hugo build --minify --cleanDestinationDir # As in run.sh and run.ps1
