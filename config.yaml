@@ -117,6 +117,9 @@ params:
     - name: rss
       url: "index.xml"
 
+  footer:
+    text: "[Impressum](/page/imprint/)"
+
   editPost:
     URL: "https://github.com/coderdojo-wien/digital-austria.github.io/blob/main/content"
     appendFilePath: true # to append file path to Edit link
