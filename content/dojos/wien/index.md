@@ -12,7 +12,6 @@ cover:
     image: "/img/coderdojo-wien.webp"
     alt: "CoderDojo Wien"
     caption: "Logo of CoderDojo Wien"
-    relative: true
     hidden: true
 weight: 10
 ---
