@@ -30,7 +30,7 @@ privacy:
 
 minify:
   disableXML: true
-  # minifyOutput is deliberately not set: with Hugo 0.169 an explicit
+  # minifyOutput is deliberately not set: with Hugo 0.173 an explicit
   # "minifyOutput: false" overrides the --minify flag used by CI.
 
 params:
