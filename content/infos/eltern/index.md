@@ -72,7 +72,7 @@ Grundsätzlich ist es aber nicht notwendig Hard- oder Software für Ihr Kind zu 
 
 Es ist natürlich einfacher, wenn Ihr Kind schon einmal einen Computer bedient hat. Wenn nicht, können wir das aber rasch nachholen. Es ist ausdrücklich nicht Voraussetzung, dass Ihr Kind schon programmieren kann. Gerade das soll es ja im CoderDojo lernen.
 
-Es ist schwer im Vorhinein herauszufinden, ob ein Kind Spaß beim CoderDojo haben wird. Am einfachsten ist es, einfach vorbeizuschauen und es auszuprobieren. Wenn es Spaß macht, freuen wir uns über eine regelmäßige Teilnahme.<br/>
+Es ist schwer im Vorhinein herauszufinden, ob ein Kind Spaß beim CoderDojo haben wird. Am einfachsten ist es, einfach vorbeizuschauen und es auszuprobieren. Wenn es Spaß macht, freuen wir uns über eine regelmäßige Teilnahme.
 
 [Zur Anmeldung](/)
 

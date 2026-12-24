@@ -4,7 +4,7 @@
   {{- if (time.AsTime .enddate).After now }}{{ $events = $events | append . }}{{ end }}
 {{- end }}
 {{- with $events }}
-{{"<!-- Events Section -->" | safeHTML}}
+{{- /* Events section */ -}}
 <section id="events">
     <div class="post-content">
         <h2>Termine</h2>
@@ -14,8 +14,8 @@
                 <meta itemprop="eventAttendanceMode" content="https://schema.org/OfflineEventAttendanceMode" />
                 <meta itemprop="eventStatus" content="https://schema.org/EventScheduled" />
                 <meta itemprop="name" content="{{ .eventname }}" />
-                <meta itemprop="startDate" content="{{ .startdate }}" />
-                <meta itemprop="endDate" content="{{ .enddate }}" />
+                <meta itemprop="startDate" content="{{ .startdate | time.Format "2006-01-02T15:04:05Z07:00" }}" />
+                <meta itemprop="endDate" content="{{ .enddate | time.Format "2006-01-02T15:04:05Z07:00" }}" />
                 <meta itemprop="description" content="CoderDojo bietet Kindern im Alter von 8 bis 17 Jahren eine kostenlose, sichere und unterhaltsame Umgebung, um das Programmieren zu lernen. CoderDojo gibt Kindern die Möglichkeit, die Technologie zu entdecken und zu verstehen, die unsere Welt prägt." />
                 <div hidden  itemprop="location" itemscope itemtype="http://schema.org/Place">
                     {{ with .location }}<meta itemprop="name" content="{{ . }}" />{{ end }}

@@ -1,9 +1,8 @@
 baseURL: "https://digital-austria.at/"
-locale: "de-at"
+locale: "de-AT"
+timeZone: "Europe/Vienna"
 defaultContentLanguage: "de"
-defaultContentLang: "de"
 title: "digital.austria"
-# copyright: "https://digital-austria.at/"
 pagination:
   pagerSize: 5
 theme: PaperMod
@@ -13,9 +12,6 @@ capitalizeListTitles: false
 
 enableGitInfo: true
 enableRobotsTXT: true
-# buildDrafts: false
-# buildFuture: false
-# buildExpired: false
 
 # services:
 #   googleAnalytics:
@@ -36,7 +32,6 @@ minify:
 params:
   description: "digital.austria - Verein zur Förderung der Informationstechnologie. Wir sind die Initiatoren von CoderDojo Tulln und CoderDojo Wien."
   author: Me
-  # author: ["Daniel", "Carlo", "Rigerta", "Kathi"] # multiple authors
   images: ["/img/profile-image.webp"]
 
   ShowReadingTime: true
@@ -81,9 +76,6 @@ params:
   socialIcons:
     - name: email
       url: "mailto:hallo@digital-austria.at"
-    # - name: cv
-    #   title: Newsletter
-    #   url: "http://eepurl.com/inFeMY"
     - name: github
       url: "https://github.com/coderdojo-wien"
     - name: linkedin
@@ -124,55 +116,43 @@ params:
     URL: "https://github.com/coderdojo-wien/digital-austria.github.io/blob/main/content"
     appendFilePath: true # to append file path to Edit link
 
-menu:
+menus:
   main:
     - identifier: about
       name: über uns
-      url: /page/
+      title: über uns
+      pageRef: /page
       weight: 10
     - identifier: offering
       name: sponsor
-      url: /page/sponsor/
+      title: sponsor
+      pageRef: /page/sponsor
       weight: 20
     - identifier: infos
       name: infos
-      url: /infos/
+      title: infos
+      pageRef: /infos
       weight: 30
     - identifier: projects
       name: projekte
-      url: /projects/
+      title: projekte
+      pageRef: /projects
       weight: 40
     - identifier: posts
       name: posts
-      url: /posts/
+      title: posts
+      pageRef: /posts
       weight: 50
-    # - identifier: categories
-    #   name: kategorien
-    #   url: /categories/
-    #   weight: 60
-    # - identifier: tags
-    #   name: tags
-    #   url: /tags/
-    #   weight: 70
     - identifier: search
       name: suche
-      url: /search
+      title: suche
+      pageRef: /search
       weight: 80
-    # - identifier: example
-    #   name: example.org
-    #   url: https://example.org
-    #   weight: 90
 
 # Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
-pygmentsUseClasses: true
 markup:
   highlight:
     noClasses: false
-    # anchorLineNos: true
-    # codeFences: true
-    # guessSyntax: true
-    # lineNos: true
-    # style: monokai
 
 outputs:
   home:
