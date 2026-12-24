@@ -10,9 +10,11 @@ cover:
     image: "/img/logo.webp"
     alt: "digital.austria"
     caption: "Logo von digital.austria"
-    relative: true
     hidden: true
 weight: 10
+# Hidden: only reachable by its address, not in lists, search, feeds or sitemap.
+build:
+    list: never
 ---
 
 ## CoderDojo KI Special

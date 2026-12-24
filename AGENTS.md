@@ -46,7 +46,7 @@ Agents may run the preview, the build, the link check and pre-commit without ask
 ## Where to change things
 
 - **Theme:** leave `themes/PaperMod` untouched, it is a Git submodule. Override its files under the same path in `layouts/` or `assets/`, such as `layouts/_partials/` and `assets/css/extended/`.
-- **Events:** edit `data/events.json`. The home page renders it through `layouts/_partials/events.html`.
+- **Events:** edit `data/events.json`. The home page renders it through `layouts/_partials/events.html`. It leaves out events that were over when the site was built.
 - **Mentors:** edit `data/mentors.json`. The about page renders it through `layouts/_shortcodes/mentors.html`.
 - **Home page:** buttons and dojo logos are `params.profileMode` in `config.yaml`; the layout is `layouts/_partials/index_profile.html`.
 - **Menus:** `menu.main` in `config.yaml`.

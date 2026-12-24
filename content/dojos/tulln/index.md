@@ -12,7 +12,6 @@ cover:
     image: "/img/coderdojo-tulln.webp"
     alt: "CoderDojo Tulln"
     caption: "Logo of CoderDojo Tulln"
-    relative: true
     hidden: true
 weight: 10
 ---
