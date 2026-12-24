@@ -1,9 +1,15 @@
+{{- /* Events that were over when the site was built are left out. */ -}}
+{{- $events := slice }}
+{{- range hugo.Data.events }}
+  {{- if (time.AsTime .enddate).After now }}{{ $events = $events | append . }}{{ end }}
+{{- end }}
+{{- with $events }}
 {{"<!-- Events Section -->" | safeHTML}}
 <section id="events">
     <div class="post-content">
         <h2>Termine</h2>
             <dl>
-              {{ $events := hugo.Data.events }} {{ range $events }}
+              {{ range . }}
               <dt itemprop="event" itemscope itemtype="https://schema.org/Event">
                 <meta itemprop="eventAttendanceMode" content="https://schema.org/OfflineEventAttendanceMode" />
                 <meta itemprop="eventStatus" content="https://schema.org/EventScheduled" />
@@ -44,11 +50,10 @@
                 {{ .sessionname }}
                 {{ with .sessionlink }}</a>{{ end }}  
               </dd>
-              <br />
-            </span>
               {{ end }}
             </dl>
         </div>
     <br />
 </section>
+{{- end }}
 
