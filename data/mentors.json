@@ -3,7 +3,7 @@
         "name": "Daniel Wagner",
         "title": "Obmann",
         "email": "daniel@digital-austria.at",
-        "url": "https://danielwagner.at/",
+        "url": "https://structegra.eu/",
         "image": "/img/mentors/daniel_wagner.jpg",
         "socialIcons" : [
             {
@@ -15,20 +15,8 @@
                 "url" : "https://github.com/danielwagn3r"
             },
             {
-                "name" : "gitlab",
-                "url" : "https://gitlab.com/danielwagn3r"
-            },
-            {
                 "name" : "linkedin",
                 "url" : "https://www.linkedin.com/in/danielwagn3r"
-            },
-            {
-                "name" : "facebook",
-                "url" : "https://www.facebook.com/daniel.wagn3r"
-            },
-            {
-                "name" : "instagram",
-                "url" : "https://www.instagram.com/dani3lwagner"
             },
             {
                 "name" : "mastodon",
@@ -39,13 +27,9 @@
                 "url" : "https://bsky.app/profile/danielwagn3r.bsky.social"
             },
             {
-                "name" : "twitter",
-                "url" : "https://twitter.com/daniel_wagn3r"
-            },
-            {
-                "name" : "cv",
-                "title": "web",
-                "url" : "https://danielwagner.at/"
+                "name" : "website",
+                "title": "Website",
+                "url" : "https://structegra.eu/"
             }
         ]
     },
