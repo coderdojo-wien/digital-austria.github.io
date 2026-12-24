@@ -31,6 +31,7 @@ Run from the repo root. Commands are shown for `run.sh`; in PowerShell use `run.
 - `pre-commit run`: check staged files. Add `--all-files` to check the whole repo.
 
 Once per clone or worktree: `git submodule update --init` (fetches the theme).
+Once per clone: `git config submodule.recurse true` (the theme follows when you switch branches or pull).
 Once per clone: `uv tool install pre-commit --with pre-commit-uv`, then `pre-commit install --install-hooks`.
 
 The scripts also work in a `git worktree`: they mount the main repo's Git data, which `enableGitInfo` needs. Keep `run.sh` and `run.ps1` in step.
