@@ -7,7 +7,6 @@ cover:
     image: "/img/logo.webp"
     alt: "digital.austria"
     caption: "Logo von digital.austria"
-    relative: true
     hidden: true
 weight: 10
 ---
