@@ -9,10 +9,13 @@ You need Git, [uv](https://docs.astral.sh/uv/), and Docker or Podman. Hugo itsel
 ```bash
 git clone --recurse-submodules https://github.com/coderdojo-wien/digital-austria.github.io.git
 cd digital-austria.github.io
+git config submodule.recurse true
 uv tool install pre-commit --with pre-commit-uv
 pre-commit install --install-hooks
 ./run.sh
 ```
+
+With `submodule.recurse`, the theme follows when you switch branches or pull. Without it, Git leaves the theme at its old version. Run the command once in existing clones too.
 
 In PowerShell, use `./run.ps1` instead of `./run.sh`. If Windows blocks the script, run `powershell -ExecutionPolicy Bypass -File run.ps1`.
 
